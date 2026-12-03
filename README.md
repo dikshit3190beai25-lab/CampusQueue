@@ -1,135 +1,51 @@
-# CampusQueue — Student Task Management System
+# CampusQueue
 
-A modern student task management system built with vanilla HTML, CSS & JavaScript.
+CampusQueue is a student task manager built with React, Vite, React Router, and Chart.js. It brings tasks, assignments, deadlines, classes, study materials, and notes into one workspace. Data is stored in the browser.
 
-CampusQueue provides students with a centralized platform to manage assignments, track academic activities, view schedules, access learning resources, attend live classes, and stay updated with notifications and messages.
+## Run locally
 
-## Pages
+Use Node.js 20.19+ on the 20.x line, or Node.js 22.12 and later.
 
-| Page | File | Description |
-|---|---|---|
-| Loading | `index.html` | CampusQueue loading screen shown before the main dashboard |
-| Dashboard | `home.html` | Main dashboard with academic overview, tasks, classes and deadlines |
-| Login | `login.html` | Student login and authentication interface |
-| Signup | `signup.html` | Student account creation interface |
-| Calendar | `calendar.html` | Academic calendar and scheduled events |
-| Assignments | `assignment.html` | Manage assignments and student tasks |
-| Subjects | `subject.html` | View subjects, instructors, schedules and progress |
-| Sources | `sources.html` | Learning resources and study materials |
-| Live Classes | `live-class.html` | Live, upcoming and completed classes |
-| Messages | `messages.html` | Student messages and conversations |
-| Notifications | `notifications.html` | Academic and system notifications |
-| Contact | `contact.html` | Contact information and contact form |
-
-## Tech Stack
-
-**HTML5** — semantic markup and page structure  
-**CSS3** — custom properties, Flexbox, Grid, animations and responsive design  
-**JavaScript (ES6)** — vanilla JavaScript with no frameworks  
-**Chart.js** — dashboard data visualization  
-**Local Storage** — client-side data persistence  
-
-## Project Structure
-
-```text
-CampusQueue/
-├── index.html
-├── home.html
-├── login.html
-├── signup.html
-├── calendar.html
-├── assignment.html
-├── subject.html
-├── sources.html
-├── live-class.html
-├── messages.html
-├── notifications.html
-├── contact.html
-│
-├── css/
-│   ├── assignment.css
-│   ├── auth-shared.css
-│   ├── base.css
-│   ├── calendar.css
-│   ├── contact.css
-│   ├── full-list.css
-│   ├── home.css
-│   ├── index.css
-│   ├── landing.css
-│   ├── live-class.css
-│   ├── login.css
-│   ├── signup.css
-│   ├── sources.css
-│   ├── subject.css
-│   └── topbar-panels.css
-│
-├── js/
-│   ├── assignment.js
-│   ├── auth.js
-│   ├── calendar.js
-│   ├── common.js
-│   ├── contact.js
-│   ├── dashboard.js
-│   ├── effects.js
-│   ├── full-list.js
-│   ├── live-class.js
-│   ├── login.js
-│   ├── mobile-nav.js
-│   ├── notifications-data.js
-│   ├── signup.js
-│   ├── sources.js
-│   ├── subject.js
-│   └── topbar-panels.js
-│
-└── README.md
+```bash
+npm install
+npm run dev
 ```
 
-## Features & Interactive Capabilities
+Open the URL printed in the terminal. Use `npm run build` to create the production build in `dist/`.
 
-📚 **Student Dashboard** — Centralized overview of academic activities, daily routine, GPA chart, enrolled classes, and countdown deadlines.
+## Project structure
 
-📝 **Full Assignment Management Suite** — Complete CRUD for coursework assignments, priority flags (`High`, `Medium`, `Low`), submission simulation with file uploads and grading status, plus live completion rate metrics.
+| Route | React file | Purpose |
+| --- | --- | --- |
+| `/` | `src/App.jsx`, `src/Layout.jsx` | Splash screen and navigation |
+| `/home` | `src/pages/Dashboard.jsx` | Tasks, GPA, routine, deadlines and notes |
+| `/calendar` | `src/pages/Calendar.jsx` | Monthly calendar, event editing and iCalendar export |
+| `/subject` | `src/pages/Subjects.jsx` | Subjects, syllabus modules and attendance |
+| `/assignment` | `src/pages/Assignments.jsx` | Assignments, filters and submission records |
+| `/live-class` | `src/pages/LiveClass.jsx` | Demo classroom, reminders and whiteboard |
+| `/sources` | `src/pages/Sources.jsx` | Study resources, bookmarks and course bundles |
+| `/messages`, `/notifications` | `src/pages/Inbox.jsx` | Message threads and notifications |
+| `/contact` | `src/pages/Contact.jsx` | Contact form, office hours and FAQs |
+| `/login`, `/signup` | `src/pages/Auth.jsx` | Demo accounts and CAPTCHA |
 
-📅 **Interactive Academic Calendar** — View and schedule classes, quizzes, exams, and study groups. Filter by category, view daily agendas, and export the entire schedule as an **`.ics` iCalendar file** for Google Calendar, Apple Calendar, or Outlook.
+| File or folder | Purpose |
+| --- | --- |
+| `index.html`, `src/main.jsx` | HTML entry and React root |
+| `src/Context.jsx` | Shared state for the account, theme, tasks, assignments, courses and inbox |
+| `src/storage.js` | Local storage, item updates and browser downloads |
+| `src/data.js` | Sample lists, course icons and GPA history |
+| `src/icons.jsx` | SVG artwork stored in an array and rendered using `.map()` |
+| `src/pages/FocusTimer.jsx` | Default and custom focus/break intervals |
+| `src/ui.jsx`, `src/useLinkedItem.js` | Reusable UI and links to individual items |
+| `css/`, `src/react.css` | Shared and page-specific styles |
+| `vercel.json` | Direct route and legacy `.html` URL support on Vercel |
 
-📘 **Course & Syllabus Module Tracker** — Subject management with interactive syllabus module checklists (checking off modules updates course progress percentage live) and an institutional attendance tracking record.
+`useState` manages page and form state. `useEffect` handles browser storage, timers, and Chart.js setup and cleanup. `useContext` exposes shared data through the CampusQueue provider. Authentication and the contact form use Promise chains, and the GPA chart uses a Promise-based dynamic import.
 
-🎥 **Virtual Live Classroom Suite** — Live classroom simulation featuring instructor slides, microphone/camera toggles, screen share, raise hand (✋) indicator, real-time in-class chat stream, and an interactive **Collaborative Whiteboard** canvas.
-
-🔗 **Learning Sources & Study Materials** — View, preview, and download course slide decks (PDFs), video lecture captures, and reference links. Bookmark materials and export a compiled **Course Study Bundle**.
-
-💬 **Message Threads & Direct Messaging** — Message inbox with threaded conversation modal, quick reply composer, and new message composer.
-
-🔔 **Notifications & Reminders** — Academic alerts, deadline warnings, and class reminders with direct action links.
-
-📊 **GPA Calculator & Transcript Simulator** — View semester-by-semester GPA trends and simulate target grades to calculate projected cumulative GPA.
-
-⚡ **Command Palette / Universal Quick Search** — Press `Cmd+K` or `Ctrl+K` from any page to instantly search tasks, assignments, subjects, classes, sources, and calendar events.
-
-🔊 **Synthesized Web Audio Effects** — Zero-dependency native Web Audio API chimes for task completions, timer bells, and interactive button clicks.
-
-👤 **Student Profile & Settings** — Manage student avatar, name, email, major, semester, and personal preferences with instant cross-page sync.
-
-❓ **Contact & Help Center** — Message submission, office hours guide, and an expandable interactive FAQ accordion.
-
-🔐 **Secure Client Auth & Demo Helper** — LocalStorage-backed authentication with interactive distorted canvas CAPTCHA, password toggles, password reset modal, and 1-click **Quick Demo Login**.
-
-🌙 **Dynamic Theme Engine** — Smooth dark mode and light mode switching with ambient visual lighting effects.
-
-## Deployment
-
-Deployed using **Vercel** as a static website.
+The project is a frontend demo. Accounts, message drafts, contact submissions, and assignment submission metadata are stored locally. Live classrooms and recordings use demo data.
 
 ## Team
 
-**CampusQueue — Student Task Management System**
-
-Developed collaboratively by:
-
-- **Dikshit Hasija**
-- **Krishna Sareen**
-- **Arnav Goel**
-
-## License
-
-© 2026 CampusQueue. All rights reserved.
+- Dikshit Hasija
+- Krishna Sareen
+- Arnav Goel

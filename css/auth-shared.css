@@ -1,8 +1,5 @@
 /* =========================================================
-   auth-shared.css — shared styling for the login and signup
-   pages (imported by css/login.css and css/signup.css).
-   This file intentionally does not include base.css/tokens —
-   include base.css on the page itself as well.
+   Shared styling for the login and signup pages.
 
    Mobile-first: tighter card padding by default, roomier
    once there's space to spare (480px+).

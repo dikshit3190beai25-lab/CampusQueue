@@ -2,8 +2,7 @@
    index.css — styles specific to index.html (splash screen)
    ========================================================= */
 
-html, body{ height:100%; }
-body{
+.cq-splash{
   margin:0;
   background: var(--bg-page);
   background:
@@ -66,7 +65,7 @@ body{
   100%{width:100%;}
 }
 
-p{
+.cq-splash p{
   color: var(--text-2);
   font-size: 12.5px;
   font-weight: 600;

@@ -79,7 +79,7 @@ button{font-family:inherit; cursor:pointer;}
 
 /* ---------- Sidebar ---------- */
 /* Mobile-first: hidden off-canvas by default, slides in via
-   .open (toggled by js/mobile-nav.js). Becomes a normal
+   .open (set by the React layout). Becomes a normal
    sticky in-flow column at the tablet breakpoint. */
 .sidebar{
   position: fixed;
